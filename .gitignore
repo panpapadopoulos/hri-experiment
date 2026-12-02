@@ -25,3 +25,15 @@ exports/
 # Local environments for fresh clones
 .venv/
 venv/
+
+# Collected responses and private analysis working files
+Report/submission_data/
+Report/jasp/
+Report/notes.md
+Report/*.zip
+Report/*.aux
+Report/*.out
+Report/report_draft.pdf
+Report/results/*
+!Report/results/Figure_Trust_Capacity_Over_Time_By_Condition.png
+Report/figures/experimental_feedback_apology.png

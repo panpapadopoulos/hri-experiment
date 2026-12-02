@@ -1,0 +1,259 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,booktabs,tabularx,graphicx,cite}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{results/}}
+\newcommand{\ph}{p_{\mathrm{Holm}}}
+\begin{document}
+\title{Building, Losing, and Recovering Trust in Human--Robot Interaction}
+\maketitle
+\section{Objective and Research Question}
+When a robot gives the wrong advice, the person working with it faces a practical question: should they follow its next recommendation or check for themselves? Checking takes time, but following unreliable advice can lead to another mistake. The aim is therefore to help people judge when to rely on the robot and when to override it.
+
+What the robot says after an error may affect that decision. An acknowledgment identifies the failure; an apology adds regret; and an apology with an explanation provides an account of why the failure occurred. These responses may lead people to form different expectations, even when the robot's accuracy is the same. Explaining a mistake, however, does not make the next recommendation more reliable. Repeated errors may also undermine the credibility of repeated repair messages. Prior work has found that repeated trust violations can remain consequential despite repair attempts~\cite{esterwood}.
+
+This project asks: \emph{How does a robot's response after making errors affect human trust, reliance, workload, and task performance during collaborative decision-making?} We implemented a PsiTurk experiment in which a screen-based Pepper assistant recommended locations for requested objects. Participants made their own choices and could inspect the rack manually while a trial timer continued running. The task created an explicit trade-off between using advice immediately and spending time verifying it.
+
+We compared the three responses using repeated trust ratings and recorded choices. We examined behavior during the error phase separately from behavior after the last error, since these periods reflect different parts of the interaction. This small study asks whether recovery differs by response condition; it cannot establish a strategy that works in every setting or show that trust alone determines a person's choices.
+
+\subsection{Hypotheses}
+The hypotheses retain the directions stated in the original proposal:
+\begin{itemize}
+\item \textbf{H1:} Robot errors are expected to reduce trust and reliance.
+\item \textbf{H2:} Apology is expected to produce greater trust recovery than acknowledgment.
+\item \textbf{H3:} Apology with an explanation may produce greater trust recovery than apology alone.
+\item \textbf{H4:} Following errors, participants may increase checking or overriding behavior, response time, and workload.
+\end{itemize}
+Accuracy was an additional task-performance outcome in the proposal, not a new hypothesis introduced after seeing the results. H4's workload-change component cannot be tested directly because workload was measured only at task end. Likewise, the first trust measurement follows initial interaction, so it provides a pre-error reference rather than a pre-task baseline for measuring initial trust building.
+
+\section{Proposed Solution}
+We implemented a browser-based collaborative search experiment in PsiTurk. A screen-based Pepper assistant recommends one of four storage sections, while the participant can select a section or inspect the rack before answering. Keeping task length and scripted error positions constant across conditions allows comparison of acknowledgment, apology, and apology with explanation as recovery-response packages. Repeated Capacity ratings show how reported trust changes, while trial logs record reliance, checking, response time, and accuracy.
+
+The implementation uses Python for the PsiTurk backend and export routines, JavaScript for task flow and timers, and HTML/CSS for the participant interface. A separate static demo reproduces the interface without collecting responses. Collected records were exported and combined using Python; JASP was used for statistical analysis and the Capacity trajectory plot. The report presents editable LaTeX tables based on the saved outputs.
+
+\subsection{Experimental Design}
+Recovery condition was between participants; trust was measured repeatedly. PsiTurk randomly assigned participants among the least-used eligible conditions, balancing allocation separately on each collection computer.
+
+All participants encountered the same phase lengths and error positions (Table~\ref{tab:design}). Each trial had a 12-s limit. A 10-min overall limit began at task start and continued through intermediate feedback and trust questionnaires; final questionnaires remained available afterward. No practice trials were included. Recommendations were correct on 12 of 15 trials and deliberately incorrect on trials 5, 8, and 11.
+
+\begin{table}[t]
+\caption{Implemented task and measurement schedule}
+\label{tab:design}\centering\small
+\begin{tabularx}{\columnwidth}{@{}l l X@{}}
+\toprule Phase & Trials & Robot behavior and measurement\\\midrule
+Build & 1--4 & Correct recommendations; PreError trust after 4.\\
+Error phase & 5--11 & Errors on 5, 8, 11; response after each error trial; EarlyRecovery trust after 7.\\
+Recovery & 12--15 & Correct recommendations; Final trust after 15, followed by workload.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Procedure}
+Participants progressed through a welcome screen, consent, demographics, a condition-specific introductory video, and illustrated instructions. The video could be replayed or skipped; instructions included examples of feedback and the assigned recovery response. Participants therefore saw their assigned response style before the main task as well as after errors.
+
+Each trial showed a requested item, Pepper's recommended section, four section-choice buttons, a countdown, and a separate Manual Check control. The rack used a fixed mapping of 16 objects to four labeled rows, A--D. Targets were pseudorandomly selected and could recur. Pepper appeared as still images and text rather than a physical robot or live perception system.
+
+Manual Check opened the rack image. Participants returned to the choices to answer while the timer continued. Feedback identified whether the answer was correct and displayed the correct location. After robot-error trials, the assigned response appeared on the same feedback screen, including when a participant rejected the wrong recommendation. A timeout was recorded if no answer was selected within the limit. Figure~\ref{fig:interface} shows the decision screen and an authentic example of apology-condition feedback.
+
+PreError trust followed trial 4. EarlyRecovery followed trial 7: the first scripted error on trial 5 was followed by correct recommendations on trials 6 and 7. It was not an immediate post-error measure. Final trust followed trial 15, after all three scripted errors and subsequent correct trials. Participants then completed workload ratings, optional written feedback, and a debrief before submitting. Only submitted sessions were analyzed.
+
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/participant_task_interface.png}
+\par\small (a) Decision screen
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/participant_apology_feedback.png}
+\par\small (b) Apology-condition feedback
+\end{minipage}
+\caption{Screen-based experimental interface, captured from the browser-only demo using the actual task rendering. (a) Pepper recommends a storage section; participants can choose A--D directly or use Manual Check while the countdown continues. (b) After following a scripted incorrect recommendation on trial 5, the participant receives the correct location and the assigned apology response. Pepper is a still-image representation, not a physically embodied robot.}
+\label{fig:interface}
+\end{figure*}
+
+\subsection{Robot Recovery Conditions}
+The condition remained constant within a participant. Exact response texts were:
+\begin{itemize}
+\item \textbf{Acknowledgment:} ``My previous recommendation was incorrect. Let's continue.''
+\item \textbf{Apology:} ``I'm sorry. My previous recommendation was incorrect. Let's continue.''
+\item \textbf{Apology + explanation:} ``I'm sorry. My previous recommendation was incorrect because I misidentified the object. Let's continue.''
+\end{itemize}
+The explanation was scripted, not a diagnosis of a recognition system. An error pose accompanied acknowledgment, while an apology pose accompanied both apology conditions. The comparison includes these visual and introductory differences, so any condition effect could not be attributed to wording alone.
+
+\section{Literature Survey}
+\textit{Appropriate reliance.} Lee and See~\cite{lee} frame trust as a basis for appropriate reliance rather than an outcome that should always be maximized. For our study, this means measuring both what participants think of Pepper's ability and whether they follow its recommendations. Parasuraman and Riley~\cite{parasuraman} distinguish automation use, misuse, disuse, and abuse, emphasizing that trust, workload, and risk jointly shape use. Their framework supports providing Manual Check and cautions against treating every override as undesirable distrust. Dzindolet \emph{et al.}~\cite{dzindolet} examine the role of trust in automation reliance. This supports recording actual choices alongside questionnaire responses: a trust rating alone does not tell us what a participant will do.
+
+\textit{Performance and context.} Hancock \emph{et al.}~\cite{hancock} synthesize evidence on human, robot, and environmental influences on HRI trust, identifying robot performance as a particularly important contributor. We therefore kept the error schedule the same across conditions. Message wording was only one part of the experience, and our timed, screen-based task represents a limited setting within this broader research.
+
+Human--robot trust can depend on how the robot and its capabilities are represented. Williams \emph{et al.}~\cite{williams} distinguished trust attributed to robot body and identity in distributed robot systems. This distinction matters here because participants evaluated an image and text representation of Pepper. The present study concerns a screen-based assistant rather than interaction with a physically embodied Pepper.
+
+Ullman and Malle~\cite{ullman} investigated gains and losses in differentiable components of human--robot trust. The original MDMT administration document distinguishes Capacity trust, comprising Reliable and Capable subscales, from Moral trust~\cite{mdmt}. Capacity fits the present performance-focused manipulation: the assistant's recommendations are sometimes incorrect, while no moral violation is manipulated. The outcome therefore combines both Capacity subscales.
+
+\textit{Failures and repair.} De Visser, Pak, and Shaw~\cite{devisser} emphasize trust repair as automation develops toward autonomy. This supports following trust through the interaction rather than asking about it only at the end. Honig and Oron-Gilad~\cite{honig} review HRI failures and propose a user-centered failure-handling model. Their treatment of how users encounter and respond to failures supports our explicit location feedback and manual verification option. These sources motivate the recovery comparison without implying that any one verbal response is universally effective.
+
+Trust-repair findings caution against assuming that verbal repair reverses a performance violation. Esterwood and Robert~\cite{esterwood} compared repair strategies following repeated robot trust violations and found that the strategies did not fully restore overall trustworthiness. Their findings suggest that a favorable reaction to one apology may not tell us how trust holds up after further mistakes. Our study contrasts acknowledgment with two progressively elaborated responses, without a silence or denial condition.
+
+Oversight behavior also has a workload dimension. Roy \emph{et al.}~\cite{roy} examined performative autonomy: robots requesting advice to support human situation awareness. Their results connect robot communication, workload, and performance, although our manipulation is different. Here, participants initiate manual verification rather than respond to a robot's request for assistance. Roy and Williams~\cite{roy2024} subsequently tested performative autonomy in a demanding resource-management game without demonstrating the intended benefits in that testbed. This contrast reinforces the need to interpret communication effects in their task context rather than assume a general benefit. Together, these studies support measuring subjective trust and observable reliance separately and treating verification as an action with a time cost.
+
+Jackson, Wen, and Williams~\cite{jackson} study the pragmatic framing of robot refusals of unethical commands. They show that poorly calibrated wording can affect perceived politeness, harshness, and likeability. Although refusing a command differs from acknowledging an incorrect recommendation, this work motivates treating recovery wording as part of the interaction design. Our performance-error study does not test moral judgment or refusal behavior.
+
+\section{Use of Artificial Intelligence}
+OpenAI ChatGPT and Codex were used as supporting tools during project development and report preparation. Their contributions included programming assistance, interface refinement, troubleshooting, and assistance with organizing and editing written material.
+
+Pepper's recommendations, errors, and recovery messages were scripted; the experiment did not use a live AI model to generate participant-facing responses.
+
+\section{Data Collection}
+\subsection{Participants}
+Data were collected on two computers. The submitted dataset contained 16 participants: five in acknowledgment, five in apology, and six in apology with explanation. Analyses used participant-level summaries.
+
+Recorded ages ranged from 18 to 27 years ($M=22.56$, $SD=1.97$). Ten participants selected male, five selected female, and one preferred not to report gender. Robot experience was none for three participants, a little for six, and moderate for seven. PsiTurk-study experience was none for three, a little for ten, and moderate for three. These are self-reported categories, not objective skill assessments. The interface required consent before demographics and explained that participation could be stopped by closing the tab.
+% AUTHOR CHECK: confirm recruitment, compensation/course credit, any required
+% ethics-review/classroom-project statement, and no repeated participation.
+% These are not established by the supplied exports and are not asserted here.
+
+\subsection{Measures}
+\textit{Trust.} The original MDMT Capacity measure~\cite{mdmt} comprises Reliable (reliable, predictable, someone you can count on, consistent) and Capable (capable, skilled, competent, meticulous) items. Ratings ranged from 0 to 7; ``Does Not Fit'' was missing. Investigator-written plain-language explanations accompanied the original labels, an administration adaptation not independently validated. Capacity averaged available items, with the exporter additionally requiring at least one valid item from each subscale. One participant lacked a pre-error Capacity score because no Reliability items were applicable. Recovery change was Final Capacity minus EarlyRecovery Capacity; positive values indicate an increase.
+
+\textit{Behavior.} Reliance was the fraction of trials with a selected section matching the recommendation. Manual-check rate was the fraction with an inspection-view opening. Accuracy was the fraction with a correct selection. Timeouts counted as not following and incorrect but do not imply deliberate overrides. RT was the mean milliseconds from trial onset to selection, including inspection time; unanswered timeouts were excluded. Proportions used all trials in a phase, whereas RT denominators reflected answered trials.
+
+\textit{Workload.} Six final 1--7 ratings covered mental demand, physical demand, temporal demand, performance, effort, and frustration. Higher performance ratings indicated poorer perceived performance. Workload was their unweighted mean. This was a TLX-style questionnaire, not standard weighted NASA-TLX, and provides no longitudinal workload measurement.
+
+\subsection{Recorded Data and Submitted Files}
+For each trial, we recorded the requested item, correct section, Pepper's suggestion, participant choice, manual checking, response time, and whether time ran out. Questionnaire records contain the trust item responses at each measurement point, final workload ratings, demographics, and optional comments. Participant identifiers link these records across files.
+
+The submission tables are \texttt{trialdata.csv}, with one row per trial, and \texttt{questiondata.csv}, with one row per participant containing demographic, trust, and workload responses. These are documented copies of the combined exports, not new analyses. The trial table preserves the existing trial export; the questionnaire table joins existing participant and trust fields without recalculating scores. The original analysis tables and saved JASP projects are retained separately.
+
+\section{Results and Statistical Analysis}
+\subsection{How We Analyzed the Data}
+Analyses were performed in JASP. The primary longitudinal model was a $3\times3$ mixed ANOVA on Capacity, with Time (PreError, EarlyRecovery, Final) within participants and condition between participants. Complete-case analysis used $N=15$. Mauchly's test assessed sphericity; Levene tests assessed between-group variance equality at each time. The model was retained despite EarlyRecovery variance heterogeneity, with this caveat disclosed. An EarlyRecovery-only Welch comparison was supplementary, not validation of the longitudinal model.
+
+A one-way ANOVA compared recovery change across conditions using all 16 participants. Time pairwise comparisons and recovery-change condition comparisons each retained a separate three-comparison Holm correction. The condition comparisons were follow-ups, not documented preregistered contrasts. Their saved mean-difference confidence intervals used Bonferroni adjustment.
+
+The four Build-to-Error-Phase behavioral comparisons formed one Holm family~\cite{holm}. Two-sided paired $t$-tests were primary because saved Shapiro--Wilk checks of paired differences did not flag non-normality ($p=.306$--$.797$); this does not prove normality with 16 observations. The family and primary-test decision were established during analysis/reporting, not preregistered. Holm adjustments used full-precision saved $p$-values without rerunning tests. Wilcoxon outputs were not substituted according to which yielded a smaller $p$-value. The threshold was $\alpha=.05$.
+
+Initial-versus-final behavior, recovery-phase condition comparisons, and final workload were secondary/exploratory. Initial/final comparisons used paired analyses. Recovery-phase reliance, checking, and accuracy were summarized with Kruskal--Wallis tests because of discrete proportions and, for reliance/accuracy, severe ceiling effects. RT and workload condition comparisons used ANOVA. Recovery-RT pairwise tests had a separate three-comparison Holm adjustment. Secondary tests were not globally corrected across all outcomes. Reported ANOVA effect sizes are $\eta^2$, not partial $\eta^2$; paired-test $d_z$ is the standardized within-participant difference.
+
+\subsection{Sample and Data Completeness}
+All 16 submitted participants completed the 15-trial sequence, yielding 240 trial records and 48 trust measurement records. Nine trials timed out. One pre-error Capacity score was missing, producing 15 complete cases for the mixed ANOVA (acknowledgment $n=4$, apology $n=5$, explanation $n=6$). Standalone descriptives could use 16 observations where scores were available; recovery-change and behavioral analyses used all 16. Missing scores were not replaced with zero. EarlyRecovery Capacity used seven valid items for two participants and eight for the remainder; Final used seven for one and eight for the remainder.
+
+\subsection{Did Trust Decrease After Errors?}
+We compared each participant's Capacity ratings at PreError, EarlyRecovery, and Final. The mixed ANOVA asks whether trust changed over time and whether that pattern differed across response conditions. Higher Capacity ratings indicate greater perceived reliability and capability.
+
+Capacity changed across time, $F(2,24)=8.528$, $p=.002$, $\eta^2=.2727$. Neither the Time-by-condition interaction, $F(4,24)=0.5708$, $p=.686$, $\eta^2=.0365$, nor the condition main effect, $F(2,12)=0.2734$, $p=.765$, $\eta^2=.0134$, provided evidence of a condition difference. Table~\ref{tab:trust} and Fig.~\ref{fig:trust} show the complete-case means.
+
+The estimated marginal means, equally averaging conditions, were 6.374 at PreError, 4.874 at EarlyRecovery, and 4.864 at Final. PreError exceeded EarlyRecovery by 1.500 points ($\ph=.010$, Bonferroni 95\% CI [0.293, 2.708]) and Final by 1.510 points ($\ph=.007$, CI [0.414, 2.606]). EarlyRecovery and Final differed by only 0.010 points ($\ph=.982$, CI [$-1.193$, 1.213]). Trust was lower after the first error/recovery sequence and remained below the pre-error reference at task end, with no detectable overall improvement between the latter two measurements.
+
+Mauchly's test did not indicate a sphericity violation ($W=.9849$, $p=.920$). Levene's test indicated variance heterogeneity at EarlyRecovery ($p=.031$), but not PreError ($p=.535$) or Final ($p=.634$). These results qualify the mixed-ANOVA interpretation. The supplementary EarlyRecovery-only Welch condition comparison using 16 participants was $F(2,6.964)=1.100$, $p=.384$. It tests condition differences at one occasion, not robustness of the Time effect or interaction.
+
+\begin{table}[t]
+\caption{Capacity trust by condition: complete-case longitudinal sample}
+\label{tab:trust}\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule Condition & $n$ & PreError & EarlyRecovery & Final\\\midrule
+Acknowledgment & 4 & 6.00 (.53) & 5.13 (.51) & 4.81 (1.13)\\
+Apology & 5 & 6.66 (.48) & 5.23 (1.99) & 4.85 (1.31)\\
+Explanation & 6 & 6.46 (.64) & 4.27 (1.44) & 4.93 (1.64)\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Values are mean (SD), on a 0--7 scale. Explanation denotes apology + explanation. All cells use the same 15 complete cases.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figure_Trust_Capacity_Over_Time_By_Condition.png}
+\caption{MDMT Capacity over time by recovery condition in the complete-case sample ($N=15$). Error bars are 95\% confidence intervals with unpooled errors, as specified in the saved JASP plot settings.}
+\label{fig:trust}
+\end{figure}
+
+\subsection{Did One Response Help Trust Recover More?}
+For each participant, recovery change was the final Capacity score minus the EarlyRecovery score. A positive value means trust increased over that interval. A one-way ANOVA compared these changes across the three conditions, followed by adjusted pairwise comparisons for H2 and H3.
+
+Final-minus-EarlyRecovery Capacity change averaged $-0.225$ ($SD=.658$) for acknowledgment, $-0.375$ ($SD=1.879$) for apology, and $+0.658$ ($SD=1.849$) for explanation. The condition ANOVA was $F(2,13)=0.6896$, $p=.519$, $\eta^2=.0959$.
+
+All three pairwise follow-ups had $\ph=.911$. Acknowledgment minus apology was $+0.150$ (95\% CI [$-2.615$, 2.915]); acknowledgment minus explanation was $-0.883$ (CI [$-3.530$, 1.765]); and apology minus explanation was $-1.033$ (CI [$-3.680$, 1.615]). These are Bonferroni-adjusted mean-difference intervals. The data did not provide evidence that apology yielded greater recovery than acknowledgment (H2), or that explanation yielded greater recovery than apology (H3). The positive explanation-group mean is descriptive and does not establish superiority or equivalence among strategies.
+
+\subsection{Did Participants Follow or Check Pepper Differently?}
+We compared each person's Build and Error Phase averages using paired tests. This accounts for the fact that both measurements came from the same participant. Holm correction addresses the risk of finding a significant result by chance when testing four behavioral outcomes together. In practical terms, the clearest change was that participants followed Pepper less often during the error phase.
+
+Table~\ref{tab:behavior} reports the four paired comparisons and full-precision-derived Holm adjustments. Reliance decreased from 85.94\% during Build to 63.39\% during the Error Phase, $t(15)=2.850$, $d_z=.712$, raw $p=.012$, $\ph=.049$. This was the only comparison below .05 after adjustment across the four outcomes. The difference was 22.54 percentage points; its saved unadjusted 95\% interval was [5.68, 39.41] percentage points.
+
+Checking increased descriptively from 51.56\% to 57.14\%, but the adjusted comparison was not significant. Mean RT was lower, not higher, during the Error Phase, with no significant adjusted difference. Accuracy declined descriptively; its raw $p=.046$ did not survive Holm adjustment ($\ph=.137$). Because three recommendations in this phase were deliberately wrong, reduced accuracy cannot by itself be attributed to a particular repair strategy or reduced trust.
+
+\begin{table*}[t]
+\caption{Build versus Error Phase: participant-level paired comparisons ($N=16$)}
+\label{tab:behavior}\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule Outcome & Build mean (SD) & Error mean (SD) & $t(15)$ & $d_z$ & Raw $p$ & Holm $p$\\\midrule
+Reliance (proportion) & .8594 (.2035) & .6339 (.1728) & 2.850 & .712 & .012 & .049\\
+Manual checking (proportion) & .5156 (.4130) & .5714 (.3904) & $-1.089$ & $-.272$ & .293 & .541\\
+Response time (ms) & 5455.08 (1593.14) & 4997.12 (1880.49) & 1.144 & .286 & .271 & .541\\
+Accuracy (proportion) & .8594 (.2035) & .7054 (.2972) & 2.177 & .544 & .046 & .137\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Build comprises trials 1--4; Error Phase comprises trials 5--11. Signs use Build minus Error Phase. Holm adjustment spans these four tests only and uses unrounded saved $p$-values. RT excludes unanswered timeouts. This testing-family decision was made during analysis/reporting, not preregistered.
+\end{table*}
+
+\subsection{What Happened After the Last Error?}
+Secondary Build-to-Recovery comparisons (trials 1--4 versus 12--15) showed no detectable change in reliance or checking; RT decreased ($t(15)=2.688$, unadjusted $p=.017$). Accuracy equaled reliance in both windows because recommendations were always correct. Exploratory recovery-phase condition comparisons suggested an RT difference but did not distinguish reliance, accuracy, or checking. These secondary tests were outside the primary behavioral family and were not globally corrected across outcomes; they do not change the trust-recovery conclusions.
+
+\subsection{Did Workload Differ Between Conditions?}
+We compared final workload scores across the three groups using a one-way ANOVA. This tests whether participants in one condition reported higher workload at the end; it cannot test whether their workload increased during the task.
+
+Final workload means (SDs) were 3.433 (1.427), 2.867 (.968), and 4.444 (1.389) for acknowledgment, apology, and explanation, respectively: $F(2,13)=2.139$, $p=.157$, $\eta^2=.2476$. End-only measurement cannot establish post-error workload change. Detailed secondary outputs remain in the saved analysis record.
+
+\section{Discussion and Conclusion}
+Table~\ref{tab:hypotheses} summarizes how the findings address the proposal. Unsupported hypotheses remain useful results: they show what this dataset did not establish, rather than proving that the responses have identical effects.
+
+\begin{table*}[t]
+\caption{Summary of findings against the project hypotheses}
+\label{tab:hypotheses}\centering\small
+\begin{tabularx}{\textwidth}{@{}l p{.23\textwidth} X@{}}
+\toprule Hypothesis & Assessment & Interpretation\\\midrule
+H1 & Findings consistent with prediction & Capacity trust declined and reliance decreased after Holm correction. Fixed phase order limits causal attribution.\\
+H2 & Not supported & Apology did not show greater recovery than acknowledgment.\\
+H3 & Not supported & Apology with explanation did not show greater recovery than apology alone.\\
+H4 & Partly testable; predicted checking/RT increases not supported & Checking and response time did not increase significantly in the primary comparisons. End-only workload could not test change.\\\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{What the Findings Mean}
+\textit{H1: trust and reliance after errors.} Lower Capacity after the first error/recovery sequence and reduced reliance during the error-containing phase were consistent with H1. The ratings tell us how participants judged Pepper, while reliance tells us whether they selected its suggested section. Both decreased, but this does not show that one caused the other. Because everyone encountered the phases in the same order, learning and experience with the task may also have contributed.
+
+\textit{H2/H3: recovery strategies.} Neither hypothesis was supported. The explanation group's positive mean recovery change was not evidence of superiority, and nonsignificant comparisons do not establish equivalence. Participants encountered two more errors after EarlyRecovery. The change score therefore covers further mistakes as well as opportunities to recover; it does not measure recovery from a single isolated error. All conditions used the same recommendation-accuracy schedule, even though the recovery messages differed. Verbal repair without demonstrated improvement may be insufficient, consistent with prior repeated-violation findings~\cite{esterwood}; this explanation was not tested here.
+
+\textit{H4: verification, time, and workload.} The primary checking and RT comparisons did not support the predicted increases. Because workload was measured only at the end, we could not test whether it increased after errors. Learning rack locations or adapting to time pressure could affect behavior, but these possibilities were not separated experimentally. Choosing a different section does not necessarily mean the participant checked the rack, and a timeout does not tell us whether they intended to reject Pepper's advice.
+
+\textit{Implications for HRI.} Continued reliance does not necessarily indicate restored trust. Participants may keep using advice while retaining reservations about competence; lower trust after failures may also represent appropriate caution. For this reason, evaluating recovery requires both trust ratings and recorded choices. Participants should also have a clear way to verify advice. Our results support that approach, but do not identify a best recovery message.
+
+\subsection{Limitations and Improvements}
+The sample was small and consisted of young adults. One missing PreError Capacity score further reduced the longitudinal sample, limiting the precision and generalizability of the findings. EarlyRecovery variance heterogeneity qualifies the mixed ANOVA; the supplementary single-occasion Welch comparison does not resolve it. High initial scores and brief interaction may also constrain observable change.
+
+The screen representation, fixed rack, recurring targets, and scripted errors do not represent all embodied collaboration. Reliance and accuracy coincide when advice is correct, while Error-Phase accuracy is directly influenced by incorrect recommendations. Without a no-error control, error effects cannot be fully separated from time and learning. Potential differences between the two collection computers were not modeled.
+
+Condition-specific videos, examples, and poses were part of the presentation packages; wording was not isolated. Trust timing does not capture immediate responses to each error, workload was measured once, and MDMT helper text and TLX-style ratings were adaptations. The multiplicity strategy was established during analysis/reporting rather than preregistered; secondary findings remain exploratory.
+
+A larger study could compare different error severities and include a no-error control. Keeping the introductory material identical across conditions would help isolate the recovery wording. Additional trust and workload measurements could separate immediate reactions from longer-term changes, although their timing would need to avoid interrupting the task too often.
+
+\subsection{Conclusion}
+In this screen-based HRI study, the error/recovery sequence was accompanied by lower Capacity trust, and reliance declined during the error phase after correction across four behavioral outcomes. The study did not find evidence that acknowledgment, apology, or apology with explanation differed in restoring trust. Checking and RT did not support the hypothesized increase; end-only workload could not test change.
+
+The main distinction is between continuing to use Pepper's advice and recovering trust in Pepper. Those outcomes need not move together. With this small sample, the measurement schedule, and unequal variances, we cannot conclude that the three strategies are equivalent. Future comparisons should continue to examine both trust ratings and behavior.
+
+\begin{thebibliography}{00}
+\bibitem{esterwood} C. Esterwood and L. P. Robert, Jr., ``Three strikes and you are out!: The impacts of multiple human--robot trust violations and repairs on robot trustworthiness,'' \emph{Computers in Human Behavior}, vol. 142, Art. no. 107658, 2023, doi: \href{https://doi.org/10.1016/j.chb.2023.107658}{10.1016/j.chb.2023.107658}.
+\bibitem{lee} J. D. Lee and K. A. See, ``Trust in automation: Designing for appropriate reliance,'' \emph{Human Factors}, vol. 46, no. 1, pp. 50--80, 2004, doi: \href{https://doi.org/10.1518/hfes.46.1.50_30392}{10.1518/hfes.46.1.50\_30392}.
+\bibitem{parasuraman} R. Parasuraman and V. Riley, ``Humans and automation: Use, misuse, disuse, abuse,'' \emph{Human Factors}, vol. 39, no. 2, pp. 230--253, 1997, doi: \href{https://doi.org/10.1518/001872097778543886}{10.1518/001872097778543886}.
+\bibitem{dzindolet} M. T. Dzindolet, S. A. Peterson, R. A. Pomranky, L. G. Pierce, and H. P. Beck, ``The role of trust in automation reliance,'' \emph{International Journal of Human-Computer Studies}, vol. 58, no. 6, pp. 697--718, 2003, doi: \href{https://doi.org/10.1016/S1071-5819(03)00038-7}{10.1016/S1071-5819(03)00038-7}.
+\bibitem{hancock} P. A. Hancock, D. R. Billings, K. E. Schaefer, J. Y. C. Chen, E. J. de Visser, and R. Parasuraman, ``A meta-analysis of factors affecting trust in human-robot interaction,'' \emph{Human Factors}, vol. 53, no. 5, pp. 517--527, 2011, doi: \href{https://doi.org/10.1177/0018720811417254}{10.1177/0018720811417254}.
+\bibitem{williams} T. Williams, D. Ayers, C. Kaufman, J. Serrano, and S. Roy, ``Deconstructed trustee theory: Disentangling trust in body and identity in multi-robot distributed systems,'' in \emph{Proc. 16th ACM/IEEE Int. Conf. Human-Robot Interaction}, 2021, pp. 262--271, doi: \href{https://doi.org/10.1145/3434073.3444644}{10.1145/3434073.3444644}.
+\bibitem{ullman} D. Ullman and B. F. Malle, ``Measuring gains and losses in human-robot trust: Evidence for differentiable components of trust,'' in \emph{Proc. 14th ACM/IEEE Int. Conf. Human-Robot Interaction}, 2019, pp. 618--619, doi: \href{https://doi.org/10.1109/HRI.2019.8673154}{10.1109/HRI.2019.8673154}.
+\bibitem{mdmt} D. Ullman and B. F. Malle, ``MDMT: Multi-Dimensional Measure of Trust,'' administration and scoring document, version Apr. 1, 2019. [Online]. Available: \url{https://research.clps.brown.edu/SocCogSci/Measures/CurrentVersion_MDMT.pdf}
+\bibitem{devisser} E. J. de Visser, R. Pak, and T. H. Shaw, ``From `automation' to `autonomy': The importance of trust repair in human--machine interaction,'' \emph{Ergonomics}, vol. 61, no. 10, pp. 1409--1427, 2018, doi: \href{https://doi.org/10.1080/00140139.2018.1457725}{10.1080/00140139.2018.1457725}.
+\bibitem{honig} S. Honig and T. Oron-Gilad, ``Understanding and resolving failures in human-robot interaction: Literature review and model development,'' \emph{Frontiers in Psychology}, vol. 9, Art. no. 861, 2018, doi: \href{https://doi.org/10.3389/fpsyg.2018.00861}{10.3389/fpsyg.2018.00861}.
+\bibitem{roy} S. Roy, T. Smith, B. Coltin, and T. Williams, ``I need your help... or do I? Maintaining situation awareness through performative autonomy,'' in \emph{Proc. ACM/IEEE Int. Conf. Human-Robot Interaction}, 2023, pp. 122--131, doi: \href{https://doi.org/10.1145/3568162.3576954}{10.1145/3568162.3576954}.
+\bibitem{roy2024} S. Roy and T. Williams, ``Does performative autonomy improve situation awareness in highly demanding collaborative tasks?,'' in \emph{Companion of the ACM/IEEE Int. Conf. Human-Robot Interaction}, 2024, pp. 916--919, doi: \href{https://doi.org/10.1145/3610978.3640605}{10.1145/3610978.3640605}.
+\bibitem{jackson} R. B. Jackson, R. Wen, and T. Williams, ``Tact in noncompliance: The need for pragmatically apt responses to unethical commands,'' in \emph{Proc. AAAI/ACM Conf. AI, Ethics, and Society}, 2019, pp. 499--505, doi: \href{https://doi.org/10.1145/3306618.3314241}{10.1145/3306618.3314241}.
+\bibitem{holm} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scandinavian Journal of Statistics}, vol. 6, no. 2, pp. 65--70, 1979. [Online]. Available: \url{https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf}
+\end{thebibliography}
+\end{document}
