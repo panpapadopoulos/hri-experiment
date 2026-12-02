@@ -23,9 +23,9 @@ Figure 1 is an authentic two-panel demo capture (actual decision and trial-5 apo
 
 submission_data/trialdata.csv contains all 240 submitted trial records. submission_data/questiondata.csv combines participant and questionnaire fields in 16 rows without recalculating scores. See its README and manifest for exact provenance. prepare_submission_data.py reproduces only this packaging step; it is not statistical analysis code. Original exports and JASP files remain untouched.
 
-## Outstanding author confirmations
+## Confirmed participation and consent
 
-Recruitment channel/population, compensation/course credit, ethics/IRB/classroom-project status, and whether any person participated twice still need confirmation. AUTHOR CHECK comments remain in LaTeX. Confirm both collection computers used the intended settings. Do not claim approval or exemption without documentation.
+The project authors confirmed classroom recruitment, unpaid participation, one participation per person, and agreement through the on-screen consent form. These facts are now included in the report. No formal IRB approval or exemption is claimed. The report describes the implemented consent procedure and option to stop participation.
 
 ## Preserved statistical decisions
 
@@ -35,4 +35,4 @@ Overall N=16; mixed Capacity ANOVA N=15 complete cases. Behavioral Holm: relianc
 
 Read project_report.pdf; edit report_draft.tex. The current IEEE-format report has seven pages including references. It follows the seven rubric sections, includes explanatory Results subsections and Table IV's hypothesis summary, and has no author names or emails. report_draft.pdf is an identical local build copy.
 
-The local hri-project-submission.zip was refreshed on 2026-12-02 using the current report, experiment files, and existing submission data. Its README retains the outstanding factual confirmations above. The earlier review ZIP is obsolete. Neither ZIP nor participant-level CSV/JASP files is published to GitHub. Original data and statistical analyses are unchanged.
+The local hri-project-submission.zip was refreshed on 2026-12-02 using the current report, experiment files, and existing submission data. Its README reflects the confirmed classroom participation and consent facts. The earlier review ZIP is obsolete. Neither ZIP nor participant-level CSV/JASP files is published to GitHub. Original data and statistical analyses are unchanged.
